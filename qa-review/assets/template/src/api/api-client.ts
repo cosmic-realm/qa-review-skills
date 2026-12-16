@@ -37,6 +37,8 @@ export function redact(value: unknown): unknown {
 
 /** Sends requests and records each one as evidence. Endpoint-specific clients should wrap this class. */
 export class ApiClient {
+  readonly results: ApiResult[] = [];
+
   constructor(
     private readonly request: APIRequestContext,
     private readonly record: (evidence: string) => void,
@@ -65,6 +67,7 @@ export class ApiClient {
       text,
       json: parseJson(text),
     };
+    this.results.push(result);
     this.record(describe(result, options.body));
     return result;
   }

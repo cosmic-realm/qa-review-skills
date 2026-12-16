@@ -1,6 +1,7 @@
 import { setWorldConstructor, World } from '@cucumber/cucumber';
 import type { APIRequestContext, BrowserContext, Page } from '@playwright/test';
 import type { ApiClient, ApiResult } from '../api/api-client';
+import type { PageTraffic } from '../api/page-traffic';
 
 /** State for one scenario. Cucumber builds a new one each time, so scenarios cannot leak into each other. */
 export class QaWorld extends World {
@@ -12,6 +13,7 @@ export class QaWorld extends World {
   readonly saved = new Map<string, unknown>();
 
   private currentPage?: Page;
+  private recorder?: PageTraffic;
   private client?: ApiClient;
   private result?: ApiResult;
 
@@ -24,6 +26,15 @@ export class QaWorld extends World {
   }
   set page(page: Page) {
     this.currentPage = page;
+  }
+
+  /** API calls made by the page. */
+  get traffic(): PageTraffic {
+    if (!this.recorder) throw new Error('No page traffic. Tag the scenario with @web.');
+    return this.recorder;
+  }
+  set traffic(recorder: PageTraffic) {
+    this.recorder = recorder;
   }
 
   get api(): ApiClient {

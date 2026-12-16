@@ -1,0 +1,7 @@
+# Test runs of the skill, kept on this computer only
+qa-review-workspace/
+
+node_modules/
+.env
+__pycache__/
+.DS_Store

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: shop-web-and-api-review
+expected_outcome: |
+  Finds the seeded web and API bugs in the practice shop, with a running BDD project and two matching reports.
+context:
+  scaffold_script: place-files.sh

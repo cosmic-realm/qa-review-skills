@@ -6,14 +6,16 @@
   "engines": { "node": ">=20.12" },
   "scripts": {
     "browsers": "playwright install chromium",
-    "discover": "node tools/discover.mjs",
+    "discover": "tsx tools/discover.mts",
     "typecheck": "tsc --noEmit",
     "check": "cucumber-js --dry-run --strict --format progress",
     "test": "cucumber-js",
     "test:web": "cucumber-js --tags @web",
     "test:api": "cucumber-js --tags @api",
-    "test:smoke": "cucumber-js --tags @smoke",
-    "report": "node tools/build-report.mjs"
+    "test:smoke": "cucumber-js --profile smoke",
+    "test:headed": "cross-env HEADLESS=false cucumber-js",
+    "record": "playwright codegen",
+    "report": "tsx tools/build-report.mts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",
@@ -22,6 +24,8 @@
     "@types/node": "^20.19.0",
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1",
+    "cross-env": "^10.1.0",
+    "exceljs": "^4.4.0",
     "tsx": "^4.20.0",
     "typescript": "^5.9.3"
   }

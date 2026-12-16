@@ -19,6 +19,15 @@ Then('I see the text {string}', async function (this: QaWorld, text: string) {
   await expect(this.page.getByText(text).first()).toBeVisible();
 });
 
+Then('the page fits a screen of {int} by {int}', async function (this: QaWorld, width: number, height: number) {
+  await this.page.setViewportSize({ width, height });
+  await expect
+    .poll(() => this.page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), {
+      message: `Pixels that stick out sideways at ${width} px`,
+    })
+    .toBeLessThanOrEqual(0);
+});
+
 Then('the page has no serious accessibility violations', async function (this: QaWorld) {
   expect(await new BasePage(this.page).accessibilityViolations()).toEqual([]);
 });
