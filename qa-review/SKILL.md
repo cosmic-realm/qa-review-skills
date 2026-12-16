@@ -1,6 +1,6 @@
 ---
 name: qa-review
-description: Senior QA engineer workflow for reviewing and testing websites, REST APIs, requirements, user stories, test cases and code changes. Opens a live site in a real browser, finds the REST APIs it calls, builds a well-structured Playwright + Cucumber BDD project in TypeScript, runs it, and delivers one polished, animated HTML report with a release decision for managers and clients and full evidence for developers. Use this skill whenever the user gives a URL or pasted text and wants it tested, QA'd, checked for bugs or reviewed for quality, even if they never say "QA". Also use it for Playwright or Cucumber/Gherkin test suites, API testing, discovering a site's endpoints, acceptance criteria or test case review, test coverage gaps, reviewing a diff from a tester's angle, reviewing or extending an existing automation project, finding trusted QA tools on GitHub, and any request for a test report or bug report.
+description: Senior QA engineer workflow for reviewing and testing websites, REST APIs, requirements, user stories, test cases and code changes. Opens a live site in a real browser, finds the REST APIs it calls, builds a well-structured Playwright + Cucumber BDD project in TypeScript, runs it, and delivers one polished, animated HTML report with a release decision for managers and clients and full evidence for developers. Use this skill whenever the user gives a URL or pasted text and wants it tested, QA'd, checked for bugs or reviewed for quality, even if they never say "QA". Also use it for Playwright or Cucumber/Gherkin test suites, API testing, discovering a site's endpoints, acceptance criteria or test case review, test coverage gaps, reviewing a diff from a tester's angle, reviewing or extending an existing automation project, finding trusted QA tools on GitHub, automating or speeding up a combined test report, and any request for a test report or bug report.
 ---
 
 # QA review
@@ -14,11 +14,27 @@ Find the problems that matter, prove each one, and report them so that a develop
 | A URL, a website or an API | **Live testing**, below |
 | A requirement, user story, ticket, test cases or test plan | **Document review**, below |
 | A diff, a pull request or code | **Document review**, below |
-| An existing test project or folder | Read [references/existing-suite.md](references/existing-suite.md), then report as in **Document review** |
+| An existing test project or folder | Read [references/existing-suite.md](references/existing-suite.md); for Docker/container work, also read [references/containerized-runners.md](references/containerized-runners.md), then report as in **Document review** |
+| A report per module, or one combined report, that should update after each run, load faster or hold a QA verdict | [references/module-reports.md](references/module-reports.md) |
 | A question about QA tools or learning | [references/resources.md](references/resources.md) |
 | Several of these | Review the documents first. They tell you what the live tests should prove |
 
 Deliver what was asked. If the user wants only a Playwright suite, or only a list of endpoints, do that part and skip the rest.
+
+## Ask which report format
+
+Before you start the work, ask the user once which report they want. Use your tool for asking questions if you have one, put the question in the user's language, and offer these choices:
+
+1. **Standard report** (recommended for one review): one `report.html` with the release decision, findings and evidence.
+2. **Module report**: one page per feature, plus one overall report as HTML and PDF. It updates after every test run and has a QA sign-off. Best for a test suite that runs again and again.
+3. **My own format**: the user gives a sample, a template or a list of sections, and the report follows it.
+
+Then read [references/report-formats.md](references/report-formats.md) for the choice they made.
+
+- Don't ask when the answer is known: the user named a format or gave a template, the project already has a report format, or they want no report. Say in one line which format you will use.
+- The module report needs Cucumber results, so for a document review offer only 1 and 3.
+- If nobody can answer, for example in an automated run, use the standard report and say so at the end.
+- Ask together with any other question that you have, so that the user is interrupted once.
 
 ## Stay inside what the user may test
 
@@ -82,6 +98,8 @@ Set `WORKERS=4` to run scenarios in parallel, and start long runs in the backgro
 
 ### 6. Report
 
+This is the standard report. For the other two formats, follow [references/report-formats.md](references/report-formats.md) instead.
+
 Write `findings.json` as described in [references/report.md](references/report.md), then:
 
 ```
@@ -97,7 +115,7 @@ Totals are counted from the test results, so don't type any yourself. The builde
 1. Read [references/document-review.md](references/document-review.md) for the kind of document you have.
 2. Review it. Quote the exact words or lines that each finding is about.
 3. Show what better looks like: the rewritten criterion, the missing test case, the corrected code. Put new test cases in `testCases` and larger pieces (a rewritten story, corrected code, a `.feature` file) in files listed under `files`, so that the report carries them. Where the answer isn't known, don't invent it: put the question in `openQuestions`.
-4. Write `findings.json` as described in [references/report.md](references/report.md), then build the report. No project or install is needed:
+4. For the standard report, write `findings.json` as described in [references/report.md](references/report.md), then build the report. No project or install is needed:
 
 ```
 npx -y tsx <skill>/assets/template/tools/build-report.mts --findings findings.json --out reports
@@ -105,7 +123,7 @@ npx -y tsx <skill>/assets/template/tools/build-report.mts --findings findings.js
 
 ## What the user receives
 
-Deliver `report.html`, and the test project when there is one. Don't deliver Markdown files: people outside the team can't read them comfortably, and a second copy of the report goes out of date. Larger pieces that you write in Markdown go under `files`, and the report shows them formatted under Documents.
+Deliver the report in the format that the user chose (`report.html` for the standard one), and the test project when there is one. Don't deliver Markdown files, unless that is the user's own format: people outside the team can't read them comfortably, and a second copy of the report goes out of date. Larger pieces that you write in Markdown go under `files`, and the report shows them formatted under Documents.
 
 Write the summary view for someone who decides and doesn't test. They want to know: can we release, what stops us, what could still go wrong, and who does what next. [references/report.md](references/report.md) says what senior testers put there.
 
@@ -131,4 +149,4 @@ The normal report needs none of them: its design is finished, so don't redesign 
 
 ## Finish
 
-Open `report.html` in a browser and look at each view, at desktop and phone width. Use `browser.newContext({ reducedMotion: 'reduce' })` for screenshots. Then tell the user the decision, the worst findings in a sentence each, what wasn't tested, and where the report and the test project are.
+Open the report in a browser and look at each view, at desktop and phone width. Use `browser.newContext({ reducedMotion: 'reduce' })` for screenshots. Then tell the user the decision, the worst findings in a sentence each, what wasn't tested, and where the report and the test project are.

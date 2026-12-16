@@ -47,6 +47,16 @@ This installs the skill for all four tools. Start a new session afterwards.
 
 The first test of a website takes longer, because it downloads the test tools and a browser.
 
+## Choose your report
+
+The skill asks which report you want before it starts:
+
+| Format | What you get |
+|---|---|
+| Standard | One `report.html` with the decision, findings and evidence |
+| Module report | One page per feature, plus one overall report as HTML and PDF. It updates after every test run, and QA signs off in a small local form |
+| Your own | Give it a sample, a template or a list of sections, and it follows that |
+
 ## What it may touch
 
 By default the skill only looks and reads. It submits forms or changes data only when you allow it, or when the site is clearly a test copy. Test only sites that you own or have permission to test.
@@ -59,9 +69,10 @@ Reports can contain screenshots and API responses, so check them for personal da
 |---|---|
 | `qa-review/` | The skill. `SKILL.md` is the entry point |
 | `qa-review/assets/template/` | The test project and the report builder that it starts from |
+| `qa-review/assets/module-report/` | The module report, added to a test project when you choose it |
 | `qa-review/evals/` | Test cases for the skill itself. They are not installed |
 | `examples/` | Example reports |
 
 ## Included work by others
 
-The report uses the [Mona Sans](https://github.com/github/mona-sans) font (SIL Open Font License) and [marked](https://github.com/markedjs/marked) (MIT). Their licences are in `qa-review/assets/template/tools/report/`.
+The reports use the [Mona Sans](https://github.com/github/mona-sans) font (SIL Open Font License), [marked](https://github.com/markedjs/marked) (MIT) and [Chart.js](https://www.chartjs.org) (MIT). Their licences are in `qa-review/assets/template/tools/report/` and at the top of `qa-review/assets/module-report/page-assets/chart.umd.js`.

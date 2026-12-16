@@ -50,4 +50,15 @@ The report builder reads any Cucumber JSON file:
 npx -y tsx <skill>/assets/template/tools/build-report.mts --findings findings.json --results reports/cucumber-report.json --out <folder>
 ```
 
-If the team keeps a report folder per module (test plan, test cases, bug report, summary), keep doing that and put the generated report next to them.
+If the team keeps a report folder per module (test plan, test cases, bug report, summary), keep doing that and put the generated report next to them. To update such reports automatically after each run, read [module-reports.md](module-reports.md).
+
+## CI, data safety and coverage labels
+
+- Distinguish a Cucumber dry run from a real browser run. A dry run checks that steps resolve; it does not prove that the application works. If CI credentials or a target environment are unavailable, report the browser run as skipped, not passed.
+- Separate read-only smoke checks from scenarios that create or change durable state. Mark mutating scenarios with the project's convention (for example, @mutating) and exclude them from read-only profiles. Consider uploads, draft creation, and retries when classifying a scenario; use dedicated test data or cleanup for repeatable writes.
+- A resized browser viewport checks responsive web layout. It does not establish native Android or iOS behavior; name device coverage only when real or emulated devices were exercised.
+- A single browser-observed response time is a measurement, not a load test. For repeated API measurements, report sample count and p50/p95/p99; load testing also needs throughput, error rate, a defined traffic profile, and explicit authorization for the target and load.
+- Review screenshots, traces, API evidence, and test output for personal data, user identifiers, tokens, and environment details before sharing or uploading them. Keep credentials in runtime environment configuration, never in features or reports.
+- Keep read-only production checks isolated from UAT mutations. Do not treat TEST_ENV=prod or a profile name as proof that its scenarios are safe; inspect their actual effects.
+
+For containerized execution, read [containerized-runners.md](containerized-runners.md).
